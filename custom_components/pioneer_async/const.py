@@ -131,11 +131,13 @@ ATTR_OPTIONS = "options"
 class PioneerData:
     """Pioneer data object."""
 
-    pioneer: PioneerAVR = None
-    options: dict[str, Any] = {}
-    coordinators: dict[Zone, DataUpdateCoordinator] = {}
-    zone_device_info: dict[Zone, DeviceInfo] = {}
-    device_entries: dict[Zone, DeviceEntry] = {}
+    def __init__(self) -> None:
+        """Initialise separate data for each config entry."""
+        self.pioneer: PioneerAVR = None
+        self.options: dict[str, Any] = {}
+        self.coordinators: dict[Zone, DataUpdateCoordinator] = {}
+        self.zone_device_info: dict[Zone, DeviceInfo] = {}
+        self.device_entries: dict[Zone, DeviceEntry] = {}
 
 
 ## Config attributes
